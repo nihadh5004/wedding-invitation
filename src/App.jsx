@@ -282,7 +282,7 @@ function App() {
 
       <footer>
         <span>Made with du’a & love</span>
-        <div>A <i>&</i> J</div>
+        <div>A <i>&</i> S</div>
         <span>See you there</span>
       </footer>
     </main>
