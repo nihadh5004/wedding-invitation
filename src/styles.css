@@ -731,3 +731,19 @@ footer span:last-child { text-align: right; }
   }
   .reveal-section { opacity: 1; transform: none; }
 }
+
+.hero h1 {
+  font-size: min(4.4vw, 4.8rem);
+  line-height: 1.15;
+  letter-spacing: -.045em;
+}
+.hero h1 small {
+  display: block;
+  margin-top: .65rem;
+  font: 500 clamp(.95rem, 1.5vw, 1.35rem)/1.35 "Cormorant Garamond", serif;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+@media (max-width: 900px) {
+  .hero h1 { flex-direction: column; font-size: min(8.5vw, 3.8rem); gap: 14px; }
+}
