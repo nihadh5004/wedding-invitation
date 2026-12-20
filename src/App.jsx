@@ -63,6 +63,42 @@ function GeometricRosette({ className = "" }) {
   );
 }
 
+function ShareInvitation() {
+  const [status, setStatus] = useState("");
+  const url = window.location.origin + window.location.pathname;
+  const message = `Hey! 😊❤️
+
+I’m getting married on Sunday, January 10th, 2027! I’d love to have your presence and blessings on my special day.
+
+Check out the invitation here 💌
+${url}`;
+
+  async function copyInvitation() {
+    try {
+      await navigator.clipboard.writeText(message);
+      setStatus("Invitation copied");
+    } catch {
+      setStatus("Select the message above to copy it manually.");
+    }
+  }
+
+  return (
+    <details className="share-card">
+      <summary>Share invitation</summary>
+      <img src="/wedding-preview.png" width="1200" height="630" loading="lazy"
+        alt="Ashfaq and Shahana as children · Nikkah on 10 January 2027" />
+      <p>{message}</p>
+      <div className="share-actions">
+        <a href={`https://wa.me/?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">
+          Share on WhatsApp
+        </a>
+        <button type="button" onClick={copyInvitation}>Copy message</button>
+      </div>
+      <small role="status">{status}</small>
+    </details>
+  );
+}
+
 function App() {
   const [introOpen, setIntroOpen] = useState(true);
   const [timeRemaining, setTimeRemaining] = useState(getTimeRemaining);
@@ -278,6 +314,7 @@ function App() {
           <span>{names.bride}</span>
         </div>
         <div className="final-date">10 · 01 · 2027</div>
+        <ShareInvitation />
       </section>
 
       <footer>

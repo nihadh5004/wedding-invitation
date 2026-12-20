@@ -1,0 +1,23 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#10362f"/>
+  <image href="../src/childhoodphoto.jpeg" width="604" height="630" preserveAspectRatio="xMidYMid slice"/>
+  <g fill="none" stroke="#d7bb83">
+    <rect x="22" y="22" width="1156" height="586"/>
+    <path d="M604 0V630 M795 305h60m94 0h60"/>
+    <g transform="translate(902 89)">
+      <rect x="-16" y="-16" width="32" height="32" transform="rotate(45)"/>
+      <rect x="-16" y="-16" width="32" height="32"/>
+      <circle r="7"/>
+    </g>
+  </g>
+  <g text-anchor="middle" fill="#fffaef" font-family="Georgia, serif">
+    <text x="902" y="260" font-size="96">Ashfaq</text>
+    <text x="902" y="324" font-size="56" font-style="italic" fill="#d7bb83">&amp;</text>
+    <text x="902" y="422" font-size="96">Shahana</text>
+    <g font-family="Arial, sans-serif" fill="#e1c892" letter-spacing="5" font-size="19">
+      <text x="902" y="155">OUR NIKKAH</text>
+      <text x="902" y="513" font-size="26">10 JANUARY 2027</text>
+    </g>
+    <text x="902" y="559" font-style="italic" font-size="24">At the groom&#8217;s residence</text>
+  </g>
+</svg>

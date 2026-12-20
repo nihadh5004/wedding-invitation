@@ -1,11 +1,12 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, unlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const projectRoot = resolve(scriptDirectory, "..");
-const sourcePath = join(projectRoot, "public", "wedding-preview-source.svg");
+const sourcePath = join(scriptDirectory, "wedding-preview-source.svg");
 const outputPath = join(projectRoot, "public", "wedding-preview.png");
 
 const browserCandidates = [
@@ -32,6 +33,11 @@ if (!existsSync(sourcePath)) {
   throw new Error(`Preview source not found: ${sourcePath}`);
 }
 
+const photo = readFileSync(join(projectRoot, "src", "childhoodphoto.jpeg"), "base64");
+const renderPath = join(tmpdir(), `invitation-${process.pid}.svg`);
+writeFileSync(renderPath, readFileSync(sourcePath, "utf8")
+  .replace("../src/childhoodphoto.jpeg", `data:image/jpeg;base64,${photo}`), { flag: "wx" });
+process.on("exit", () => unlinkSync(renderPath));
 const result = spawnSync(
   browserPath,
   [
@@ -41,7 +47,7 @@ const result = spawnSync(
     "--force-device-scale-factor=1",
     "--window-size=1200,630",
     `--screenshot=${outputPath}`,
-    pathToFileURL(sourcePath).href,
+    pathToFileURL(renderPath).href,
   ],
   { encoding: "utf8" }
 );
